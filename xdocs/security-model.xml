@@ -84,9 +84,8 @@
 
     <subsection name="Clustering">
 
-      <p>Cluster traffic requires a trusted network unless the
-         <code>EncryptInterceptor</code> is used in which case confidentiality
-         and integrity will be protected but not availability.</p>
+      <p>Cluster traffic requires a trusted network unless TLS is
+         configured.</p>
 
       <p>Multicast cluster membership always requires a trusted network.</p>
 
@@ -121,8 +120,8 @@
     <ol>
       <li>Any report that depends on deserialisation within the clustering code
           (<code>org.apache.catalina.ha</code>
-          <code>org.apache.catalina.tribes</code> and all sub-packages) when the
-          EncryptInterceptor has not been configured.</li>
+          <code>org.apache.catalina.tribes</code> and all sub-packages) when TLS
+          has not been configured.</li>
 
       <li>Any report that depends on an attacker controlling a node within a
           cluster.</li>
