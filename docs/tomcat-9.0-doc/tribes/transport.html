@@ -1,8 +1,139 @@
 <!DOCTYPE html SYSTEM "about:legacy-compat">
-<html lang="en"><head><META http-equiv="Content-Type" content="text/html; charset=UTF-8"><link href="../images/docs-stylesheet.css" rel="stylesheet" type="text/css"><title>Apache Tribes - The Tomcat Cluster Communication Module (9.0.124) - Apache Tribes - Transport</title></head><body><div id="wrapper"><header><div id="header"><div><div><div class="logo noPrint"><a href="https://tomcat.apache.org/"><img alt="Tomcat Home" src="../images/tomcat.png"></a></div><div style="height: 1px;"></div><div class="asfLogo noPrint"><a href="https://www.apache.org/" target="_blank"><img src="../images/asf-logo.svg" alt="The Apache Software Foundation" style="width: 266px; height: 83px;"></a></div><h1>Apache Tribes - The Tomcat Cluster Communication Module</h1><div class="versionInfo">
-            Version 9.0.124,
-            <time datetime="2026-11-09">Nov 9 2026</time></div><div style="height: 1px;"></div><div style="clear: left;"></div></div></div></div></header><div id="middle"><div><div id="mainLeft" class="noprint"><div><nav><div><h2>Links</h2><ul><li><a href="../index.html">Docs Home</a></li><li><a href="introduction.html">Tribes Docs Home</a></li><li><a href="https://cwiki.apache.org/confluence/display/TOMCAT/FAQ">FAQ</a></li><li><a href="#comments_section">User Comments</a></li></ul></div><div><h2>User Guide</h2><ul><li><a href="introduction.html">1) Introduction</a></li><li><a href="setup.html">2) Setup</a></li><li><a href="faq.html">3) FAQ</a></li></ul></div><div><h2>Reference</h2><ul><li><a href="../api/org/apache/catalina/tribes/package-summary.html">JavaDoc</a></li></ul></div><div><h2>Apache Tribes Development</h2><ul><li><a href="membership.html">Membership</a></li><li><a href="transport.html">Transport</a></li><li><a href="interceptors.html">Interceptors</a></li><li><a href="status.html">Status</a></li><li><a href="developers.html">Developers</a></li></ul></div></nav></div></div><div id="mainRight"><div id="content"><h2>Apache Tribes - Transport</h2><h3 id="Transport">Transport</h3><div class="text">
-    <p>TODO</p>
+<html lang="en"><head><META http-equiv="Content-Type" content="text/html; charset=UTF-8"><link href="../images/docs-stylesheet.css" rel="stylesheet" type="text/css"><title>Apache Tribes - The Tomcat Cluster Communication Module (9.0.125) - Apache Tribes - Transport</title></head><body><div id="wrapper"><header><div id="header"><div><div><div class="logo noPrint"><a href="https://tomcat.apache.org/"><img alt="Tomcat Home" src="../images/tomcat.png"></a></div><div style="height: 1px;"></div><div class="asfLogo noPrint"><a href="https://www.apache.org/" target="_blank"><img src="../images/asf-logo.svg" alt="The Apache Software Foundation" style="width: 266px; height: 83px;"></a></div><h1>Apache Tribes - The Tomcat Cluster Communication Module</h1><div class="versionInfo">
+            Version 9.0.125,
+            <time datetime="2026-12-03">Dec 3 2026</time></div><div style="height: 1px;"></div><div style="clear: left;"></div></div></div></div></header><div id="middle"><div><div id="mainLeft" class="noprint"><div><nav><div><h2>Links</h2><ul><li><a href="../index.html">Docs Home</a></li><li><a href="introduction.html">Tribes Docs Home</a></li><li><a href="https://cwiki.apache.org/confluence/display/TOMCAT/FAQ">FAQ</a></li><li><a href="#comments_section">User Comments</a></li></ul></div><div><h2>User Guide</h2><ul><li><a href="introduction.html">1) Introduction</a></li><li><a href="setup.html">2) Setup</a></li><li><a href="faq.html">3) FAQ</a></li></ul></div><div><h2>Reference</h2><ul><li><a href="../api/org/apache/catalina/tribes/package-summary.html">JavaDoc</a></li></ul></div><div><h2>Apache Tribes Development</h2><ul><li><a href="membership.html">Membership</a></li><li><a href="transport.html">Transport</a></li><li><a href="interceptors.html">Interceptors</a></li><li><a href="status.html">Status</a></li><li><a href="developers.html">Developers</a></li></ul></div></nav></div></div><div id="mainRight"><div id="content"><h2>Apache Tribes - Transport</h2><h3 id="Table_of_Contents">Table of Contents</h3><div class="text">
+<ul><li><a href="#Overview">Overview</a></li><li><a href="#Sending_messages">Sending messages</a></li><li><a href="#Receiving_messages">Receiving messages</a></li><li><a href="#TCP_and_UDP">TCP and UDP</a></li><li><a href="#Delivery_options">Delivery options</a></li><li><a href="#Configuration">Configuration</a><ol><li><a href="#Sender">Sender</a></li><li><a href="#Receiver">Receiver</a></li><li><a href="#Tuning">Tuning</a></li></ol></li><li><a href="#Network_and_security">Network and security</a></li></ul>
+</div><h3 id="Overview">Overview</h3><div class="text">
+  <p>
+    The Tribes transport moves application and replication messages between
+    known cluster members. Membership discovery is a separate part of the
+    channel. It supplies the address and ports that the transport uses for each
+    destination.
+  </p>
+  <p>
+    Sending and receiving are deliberately separate. The sender opens
+    connections on demand for outbound messages, while the receiver owns the
+    listening sockets and the worker pool for inbound messages. The current
+    implementations use Java non-blocking I/O (NIO).
+  </p>
+</div><h3 id="Sending_messages">Sending messages</h3><div class="text">
+  <p>
+    The default channel sender is <code>ReplicationTransmitter</code>. It
+    delegates network delivery to <code>PooledParallelSender</code>, which uses
+    a pool of <code>ParallelNioSender</code> instances. A message addressed to
+    multiple members can therefore be written to those members in parallel,
+    and independent messages do not have to share one connection.
+  </p>
+  <p>
+    Each NIO sender manages the socket for a destination and applies the
+    configured connection timeout, retry, buffer and keep-alive settings.
+    Connections may be reused until a <code>keepAliveCount</code> or
+    <code>keepAliveTime</code> limit closes them.
+  </p>
+</div><h3 id="Receiving_messages">Receiving messages</h3><div class="text">
+  <p>
+    <code>NioReceiver</code> accepts incoming connections and uses a selector
+    to detect sockets that are ready for reading. Completed messages are passed
+    to a pool of <code>NioReplicationTask</code> workers. The workers decode the
+    Tribes message, return any requested acknowledgement and pass the message
+    up through the channel interceptor stack.
+  </p>
+  <p>
+    This design lets a small receiver thread pool service many connections.
+    The pool size should be tuned for the number of members, message rate,
+    message processing cost and available CPU rather than simply set as high as
+    possible.
+  </p>
+</div><h3 id="TCP_and_UDP">TCP and UDP</h3><div class="text">
+  <p>
+    TCP is the default transport for data messages. A message sent with
+    <code>Channel.SEND_OPTIONS_UDP</code> uses UDP instead. UDP delivery
+    requires a <code>udpPort</code> on the receiver so that each member can
+    advertise a destination UDP port.
+  </p>
+  <p>
+    TCP is appropriate for the normal replication path and for messages that
+    may exceed a single datagram. UDP avoids establishing a TCP connection, but
+    applications must account for datagram size limits, loss and reordering.
+    Transport selection is made per message, so a channel can carry both TCP
+    and UDP traffic.
+  </p>
+</div><h3 id="Delivery_options">Delivery options</h3><div class="text">
+  <p>
+    Send options are bit flags and may be combined for each message:
+  </p>
+  <ul>
+    <li>
+      With no acknowledgement option, completion means the message was written
+      to the transport.
+    </li>
+    <li>
+      <code>SEND_OPTIONS_USE_ACK</code> waits for the destination to confirm
+      receipt. This is the default option.
+    </li>
+    <li>
+      <code>SEND_OPTIONS_SYNCHRONIZED_ACK</code>, when combined with
+      <code>SEND_OPTIONS_USE_ACK</code>, waits until the destination has also
+      processed the message.
+    </li>
+    <li>
+      <code>SEND_OPTIONS_ASYNCHRONOUS</code> hands delivery to the
+      <code>MessageDispatchInterceptor</code> queue when that interceptor is in
+      the channel stack.
+    </li>
+  </ul>
+  <p>
+    Acknowledgements detect a delivery or processing failure and report it to
+    the sender. They do not provide transaction semantics across multiple
+    destinations.
+  </p>
+</div><h3 id="Configuration">Configuration</h3><div class="text">
+  <div class="subsection"><h4 id="Sender">Sender</h4><div class="text">
+    <p>
+      Configure the sender's nested <code>Transport</code> element to control
+      its connection pool, timeouts, retry count, socket buffers and keep-alive
+      policy. See the
+      <a href="../config/cluster-sender.html">Cluster Sender reference</a> for
+      the complete attribute list and defaults.
+    </p>
+  </div></div>
+
+  <div class="subsection"><h4 id="Receiver">Receiver</h4><div class="text">
+    <p>
+      The receiver configuration defines its bind address, TCP port, optional
+      UDP port, automatic port range, worker limits and socket buffers. See the
+      <a href="../config/cluster-receiver.html">Cluster Receiver reference</a>
+      for the complete attribute list and defaults.
+    </p>
+  </div></div>
+
+  <div class="subsection"><h4 id="Tuning">Tuning</h4><div class="text">
+    <p>
+      Start with the defaults and measure under representative traffic. If
+      senders wait for a pooled connection, review <code>poolSize</code> and
+      <code>maxWait</code>. If receiving work queues behind available sockets,
+      review the receiver's thread limits and the time spent by channel
+      listeners. Increasing buffers or thread counts without measuring can add
+      memory use and scheduling overhead without increasing throughput.
+    </p>
+  </div></div>
+</div><h3 id="Network_and_security">Network and security</h3><div class="text">
+  <p>
+    Every member must advertise an address and port reachable by the other
+    members. Firewalls and network policy must allow the receiver's TCP port
+    and, when used, its UDP port. Membership traffic and data transport traffic
+    use separate sockets and may require separate network rules.
+  </p>
+  <p>
+    Cluster traffic should use a trusted network. If a trusted network is not
+    available, configure the channel to use TLS with static membership and a
+    secure receiver port. TLS protects confidentiality and integrity, but not
+    availability. See the
+    <a href="../config/cluster.html#Security">Cluster security reference</a>
+    and the
+    <a href="https://tomcat.apache.org/security-model.html">Tomcat security
+    model</a> when designing the cluster network.
+  </p>
 </div></div></div></div></div><footer><div id="footer">
     Copyright &copy; 1999-2026, The Apache Software Foundation
     <br>
