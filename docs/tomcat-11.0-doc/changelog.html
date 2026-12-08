@@ -1,7 +1,561 @@
 <!DOCTYPE html SYSTEM "about:legacy-compat">
-<html lang="en"><head><META http-equiv="Content-Type" content="text/html; charset=UTF-8"><link href="./images/docs-stylesheet.css" rel="stylesheet" type="text/css"><title>Apache Tomcat 11 (11.0.29) - Changelog</title></head><body><div id="wrapper"><header><div id="header"><div><div><div class="logo noPrint"><a href="https://tomcat.apache.org/"><img alt="Tomcat Home" src="./images/tomcat.png"></a></div><div style="height: 1px;"></div><div class="asfLogo noPrint"><a href="https://www.apache.org/" target="_blank"><img src="./images/asf-logo.svg" alt="The Apache Software Foundation" style="width: 266px; height: 83px;"></a></div><h1>Apache Tomcat 11</h1><div class="versionInfo">
-            Version 11.0.29,
-            <time datetime="2026-11-09">Nov 9 2026</time></div><div style="height: 1px;"></div><div style="clear: left;"></div></div></div></div></header><div id="middle"><div><div id="mainLeft" class="noprint"><div><nav><div><h2>Links</h2><ul><li><a href="index.html">Docs Home</a></li><li><a href="https://cwiki.apache.org/confluence/display/TOMCAT/FAQ">FAQ</a></li></ul></div><div><h2>User Guide</h2><ul><li><a href="introduction.html">1) Introduction</a></li><li><a href="setup.html">2) Setup</a></li><li><a href="appdev/index.html">3) First webapp</a></li><li><a href="deployer-howto.html">4) Deployer</a></li><li><a href="manager-howto.html">5) Manager</a></li><li><a href="host-manager-howto.html">6) Host Manager</a></li><li><a href="realm-howto.html">7) Realms and AAA</a></li><li><a href="jndi-resources-howto.html">8) JNDI Resources</a></li><li><a href="jndi-datasource-examples-howto.html">9) JDBC DataSources</a></li><li><a href="class-loader-howto.html">10) Classloading</a></li><li><a href="jasper-howto.html">11) JSPs</a></li><li><a href="ssl-howto.html">12) SSL/TLS</a></li><li><a href="ssi-howto.html">13) SSI</a></li><li><a href="cgi-howto.html">14) CGI</a></li><li><a href="proxy-howto.html">15) Proxy Support</a></li><li><a href="mbeans-descriptors-howto.html">16) MBeans Descriptors</a></li><li><a href="default-servlet.html">17) Default Servlet</a></li><li><a href="cluster-howto.html">18) Clustering</a></li><li><a href="balancer-howto.html">19) Load Balancer</a></li><li><a href="connectors.html">20) Connectors</a></li><li><a href="monitoring.html">21) Monitoring and Management</a></li><li><a href="logging.html">22) Logging</a></li><li><a href="apr.html">23) APR/Native</a></li><li><a href="virtual-hosting-howto.html">24) Virtual Hosting</a></li><li><a href="aio.html">25) Advanced IO</a></li><li><a href="maven-jars.html">26) Mavenized</a></li><li><a href="security-howto.html">27) Security Considerations</a></li><li><a href="windows-service-howto.html">28) Windows Service</a></li><li><a href="windows-auth-howto.html">29) Windows Authentication</a></li><li><a href="jdbc-pool.html">30) Tomcat's JDBC Pool</a></li><li><a href="web-socket-howto.html">31) WebSocket</a></li><li><a href="rewrite.html">32) Rewrite</a></li><li><a href="cdi.html">33) CDI 2 and JAX-RS</a></li><li><a href="graal.html">34) AOT/GraalVM Support</a></li></ul></div><div><h2>Reference</h2><ul><li><a href="RELEASE-NOTES.txt">Release Notes</a></li><li><a href="config/index.html">Configuration</a></li><li><a href="api/index.html">Tomcat Javadocs</a></li><li><a href="servletapi/index.html">Servlet 6.1 Javadocs</a></li><li><a href="jspapi/index.html">JSP 4.0 Javadocs</a></li><li><a href="elapi/index.html">EL 6.0 Javadocs</a></li><li><a href="websocketapi/index.html">WebSocket 2.2 Javadocs</a></li><li><a href="jaspicapi/index.html">Authentication 3.1 Javadocs</a></li><li><a href="annotationapi/index.html">Annotations 3.0 Javadocs</a></li><li><a href="https://tomcat.apache.org/connectors-doc/">JK 1.2 Documentation</a></li></ul></div><div><h2>Apache Tomcat Development</h2><ul><li><a href="building.html">Building</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="https://cwiki.apache.org/confluence/display/TOMCAT/Tomcat+Versions">Status</a></li><li><a href="developers.html">Developers</a></li><li><a href="architecture/index.html">Architecture</a></li><li><a href="tribes/introduction.html">Tribes</a></li></ul></div></nav></div></div><div id="mainRight"><div id="content"><h2>Changelog</h2><h3 id="Tomcat_11.0.29_(markt)"><span style="float: right;"></span> Tomcat 11.0.29 (markt)</h3><div class="text">
+<html lang="en"><head><META http-equiv="Content-Type" content="text/html; charset=UTF-8"><link href="./images/docs-stylesheet.css" rel="stylesheet" type="text/css"><title>Apache Tomcat 11 (11.0.30) - Changelog</title></head><body><div id="wrapper"><header><div id="header"><div><div><div class="logo noPrint"><a href="https://tomcat.apache.org/"><img alt="Tomcat Home" src="./images/tomcat.png"></a></div><div style="height: 1px;"></div><div class="asfLogo noPrint"><a href="https://www.apache.org/" target="_blank"><img src="./images/asf-logo.svg" alt="The Apache Software Foundation" style="width: 266px; height: 83px;"></a></div><h1>Apache Tomcat 11</h1><div class="versionInfo">
+            Version 11.0.30,
+            <time datetime="2026-12-03">Dec 3 2026</time></div><div style="height: 1px;"></div><div style="clear: left;"></div></div></div></div></header><div id="middle"><div><div id="mainLeft" class="noprint"><div><nav><div><h2>Links</h2><ul><li><a href="index.html">Docs Home</a></li><li><a href="https://cwiki.apache.org/confluence/display/TOMCAT/FAQ">FAQ</a></li></ul></div><div><h2>User Guide</h2><ul><li><a href="introduction.html">1) Introduction</a></li><li><a href="setup.html">2) Setup</a></li><li><a href="appdev/index.html">3) First webapp</a></li><li><a href="deployer-howto.html">4) Deployer</a></li><li><a href="manager-howto.html">5) Manager</a></li><li><a href="host-manager-howto.html">6) Host Manager</a></li><li><a href="realm-howto.html">7) Realms and AAA</a></li><li><a href="jndi-resources-howto.html">8) JNDI Resources</a></li><li><a href="jndi-datasource-examples-howto.html">9) JDBC DataSources</a></li><li><a href="class-loader-howto.html">10) Classloading</a></li><li><a href="jasper-howto.html">11) JSPs</a></li><li><a href="ssl-howto.html">12) SSL/TLS</a></li><li><a href="ssi-howto.html">13) SSI</a></li><li><a href="cgi-howto.html">14) CGI</a></li><li><a href="proxy-howto.html">15) Proxy Support</a></li><li><a href="mbeans-descriptors-howto.html">16) MBeans Descriptors</a></li><li><a href="default-servlet.html">17) Default Servlet</a></li><li><a href="cluster-howto.html">18) Clustering</a></li><li><a href="balancer-howto.html">19) Load Balancer</a></li><li><a href="connectors.html">20) Connectors</a></li><li><a href="monitoring.html">21) Monitoring and Management</a></li><li><a href="logging.html">22) Logging</a></li><li><a href="apr.html">23) APR/Native</a></li><li><a href="virtual-hosting-howto.html">24) Virtual Hosting</a></li><li><a href="aio.html">25) Advanced IO</a></li><li><a href="maven-jars.html">26) Mavenized</a></li><li><a href="security-howto.html">27) Security Considerations</a></li><li><a href="windows-service-howto.html">28) Windows Service</a></li><li><a href="windows-auth-howto.html">29) Windows Authentication</a></li><li><a href="jdbc-pool.html">30) Tomcat's JDBC Pool</a></li><li><a href="web-socket-howto.html">31) WebSocket</a></li><li><a href="rewrite.html">32) Rewrite</a></li><li><a href="cdi.html">33) CDI 2 and JAX-RS</a></li><li><a href="graal.html">34) AOT/GraalVM Support</a></li></ul></div><div><h2>Reference</h2><ul><li><a href="RELEASE-NOTES.txt">Release Notes</a></li><li><a href="config/index.html">Configuration</a></li><li><a href="api/index.html">Tomcat Javadocs</a></li><li><a href="servletapi/index.html">Servlet 6.1 Javadocs</a></li><li><a href="jspapi/index.html">JSP 4.0 Javadocs</a></li><li><a href="elapi/index.html">EL 6.0 Javadocs</a></li><li><a href="websocketapi/index.html">WebSocket 2.2 Javadocs</a></li><li><a href="jaspicapi/index.html">Authentication 3.1 Javadocs</a></li><li><a href="annotationapi/index.html">Annotations 3.0 Javadocs</a></li><li><a href="https://tomcat.apache.org/connectors-doc/">JK 1.2 Documentation</a></li></ul></div><div><h2>Apache Tomcat Development</h2><ul><li><a href="building.html">Building</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="https://cwiki.apache.org/confluence/display/TOMCAT/Tomcat+Versions">Status</a></li><li><a href="developers.html">Developers</a></li><li><a href="architecture/index.html">Architecture</a></li><li><a href="tribes/introduction.html">Tribes</a></li></ul></div></nav></div></div><div id="mainRight"><div id="content"><h2>Changelog</h2><h3 id="Tomcat_11.0.30_(markt)"><span style="float: right;"></span> Tomcat 11.0.30 (markt)</h3><div class="text">
+  <div class="subsection"><h4 id="Tomcat_11.0.30_(markt)/Catalina">Catalina</h4><div class="text">
+    <ul class="changelog">
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Accept one or more space characters between the authentication scheme
+        and the credentials in a <code>Basic</code> <code>Authorization</code>
+        header field, as allowed by RFC 9110, section 11.4. Previously exactly
+        one space was required. Pull request <a href="https://github.com/apache/tomcat/pull/1148">#1148</a> provided by Arturo
+        Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Stricter parsing of the digest authentication header. Pull request
+        <a href="https://github.com/apache/tomcat/pull/1109">#1109</a> provided by Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Code: " class="icon" src="./images/code.gif">
+        Refactor Tomcat's internal <code>IntrospectionUtils</code> to use
+        <code>ClassValue</code> to cache the result of calling
+        <code>Class.getMethods()</code>. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Expand the user name normalisation options available in the
+        <code>LockOutRealm</code>. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=70375">70375</a>: Restore support for resource names that start with
+        <code>/</code> in <code>WebappClassLoaderBase.getResources()</code> and
+        <code>findResources()</code>, so that they find the same resources as
+        <code>getResource()</code> and <code>getResourceAsStream()</code>.
+        Pull request <a href="https://github.com/apache/tomcat/pull/1269">#1269</a> provided by Arturo Bernal.
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Harden the <code>RequestFilterValve</code>. If
+        <code>invalidAuthenticationWhenDeny</code> is configured and allows a
+        request through to be authenticated but the authenticator that processes
+        the request does not support preemptive authentication, then the request
+        is denied. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Make handling of <code>allowSpecialPaths</code> within the WebDAV
+        servlet consistent for all WebDAV methods. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When the rewrite valve reaches the limit on the number of rounds
+        triggered by the <code>[N]</code> (next) flag, reject the request with a
+        500 response rather than processing it using a URL that the remaining
+        rewrite rules have not been applied to. (markt)
+      </li>
+      <li><img alt="Update: " class="icon" src="./images/update.gif">
+        Allow <code>HttpServletRequest.upgrade()</code> to be called after
+        <code>startAsync()</code> provided it is called before
+        <code>AsyncContext.complete()</code> or
+        <code>AsyncContext.dispatch()</code> and before an asynchronous error
+        has occurred. The upgrade takes place when the
+        asynchronous processing completes, regardless of whether keep-alive is
+        enabled for the request. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that <code>HttpServletRequest.upgrade()</code> can only be called
+        once per request. A second call previously created a second
+        <code>HttpUpgradeHandler</code> instance that was never destroyed.
+        (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that the <code>HttpUpgradeHandler</code> instance created by
+        <code>HttpServletRequest.upgrade()</code> is destroyed if the upgrade
+        fails because the protocol in use, such as AJP or HTTP/2, does not
+        support HTTP upgrade. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Fix <code>AsyncContext.dispatch()</code> when the request URI contains
+        <code>..</code> segments that return to the context path, such as
+        <code>/examples/../examples/async</code>. The context path derived from
+        the request URI now includes those segments so that the remainder of
+        the URI remains within the context. The context path, decoded as per the
+        connector settings, is removed before the remaining path is processed as
+        per the context decoding settings. Also ensure that a failed
+        asynchronous dispatch does not modify the request attributes. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        If <code>AsyncContext.dispatch()</code> is unable to dispatch the
+        request, for example because of a bug, and it is not called by the
+        container thread processing the request then treat the failure as an
+        error. Fire <code>AsyncListener.onError()</code>, generate the error
+        response and complete the request. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that the web application's class loader and naming context are
+        bound when <code>AsyncListener.onError()</code> is called for a failed
+        asynchronous dispatch. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Limit the number of distinct properties that a WebDAV
+        <code>PROPFIND</code> request may request to 100. The limit is
+        configurable using the new <code>maxPropfindProperties</code>
+        <code>init-param</code>. Properties that are requested more than once
+        are ignored. The namespace of a requested property that is not found is
+        now declared once on the root element of the response rather than being
+        repeated for every property of every resource. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When <code>JNDIRealm</code> uses <code>userPattern</code> and the
+        pattern allows the user name to form the start of the distinguished
+        name (DN), reject a user name that results in a DN that starts with a
+        URL scheme such as <code>ldap://</code>. JNDI treats such a DN as a URL
+        and connects to the host named in the URL using the credentials of the
+        realm. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When the WebDAV servlet processes a request for a path that ends with
+        <code>/</code>, only remove the trailing <code>/</code> if the path
+        identifies an existing collection. A path that ends with <code>/</code>
+        is no longer treated as a request for the file with the same name
+        without the trailing <code>/</code>. (remm)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Do not pass an asynchronous request to the application again when the
+        error that the request is in has already been reported, for example
+        when the container's error handling and the application complete the
+        request concurrently. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Avoid an <code>IllegalStateException</code> being logged, and the
+        completion of the asynchronous request being skipped, when the
+        application completes an asynchronous request while the container is
+        completing it after an error. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that an application call to
+        <code>AsyncContext.dispatch()</code> that races with the container's
+        handling of an asynchronous error is dispatched to its target rather
+        than being treated as a request in error. (markt)
+      </li>
+    </ul>
+  </div></div>
+  <div class="subsection"><h4 id="Tomcat_11.0.30_(markt)/Coyote">Coyote</h4><div class="text">
+    <ul class="changelog">
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Fix a race condition in HTTP/2 that could leave a stream waiting for an
+        execution slot indefinitely if a slot was released between the check
+        that no slot was available and the stream being added to the queue.
+        This only affected connections where the limit on the number of
+        streams that may be executing at the same time was reached. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that an HTTP/2 stream, its processor and its request and
+        response are cleaned up and recycled once a response written using
+        asynchronous sendfile has finished, whether the response was
+        completely sent, the stream was reset or the write failed. Previously
+        they were retained until the stream was pruned from the connection.
+        The clean-up is also deferred until a pending sendfile write has
+        finished so that the request and response are not recycled, and
+        possibly re-used for another stream, while the write still uses them.
+        An exception thrown while completing a sendfile write, such as from
+        the code that provides the trailer fields, now closes the connection
+        instead of leaving the stream waiting indefinitely. (remm/markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Improve the handling of operations on an NIO2 socket that is being
+        closed. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that a change to the socket wrapped by a socket wrapper is
+        visible to all threads. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=70287">70287</a>: Restore the keep-alive timeout after a sendfile write.
+        Patch provided by Artur Shellunts. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=70288">70288</a>: Fix bug that could cause request body truncation with
+        HTTP/2. Based on a patch by Alberto Lim&oacute;n. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=70296">70296</a>: Update the <code>StringCache</code> to report access
+        counts and hit counts as <code>long</code> rather than <code>int</code>.
+        (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Receiving an HTTP/2 <code>DATA</code> frame on a stream that has already
+        been reset is now treated as a connection error as per RFC 9113, section
+        5.1. Pull request <a href="https://github.com/apache/tomcat/pull/1129">#1129</a> provided by Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Treat a change to <code>SETTINGS_INITIAL_WINDOW_SIZE</code> that causes
+        any flow control window to exceed the maximum size as an HTTP/2
+        connection error as required by RFC 9113, section 6.9.2. Pull request
+        <a href="https://github.com/apache/tomcat/pull/1131">#1131</a> provided by Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ignore empty list elements when parsing the HTTP Upgrade header. Pull
+        request <a href="https://github.com/apache/tomcat/pull/1143">#1143</a> provided by Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When parsing HTTP headers, treat the name of the weight parameter (e.g.
+        in the <code>Accept-Language</code> header) as case insensitive. Pull
+        request <a href="https://github.com/apache/tomcat/pull/1144">#1144</a> provided by Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Respond with a 414 (URI Too Long) status rather than a 400 (Bad Request)
+        status when the request target is too long to fit in the buffer used to
+        read the request line, as required by RFC 9112, section 3. Pull request
+        <a href="https://github.com/apache/tomcat/pull/1147">#1147</a> provided by Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Do not send a 103 (Early Hints) response to an HTTP/1.0 client as a
+        server must not send a 1xx response to an HTTP/1.0 client. (RFC 9110,
+        section 15.2). Pull request <a href="https://github.com/apache/tomcat/pull/1149">#1149</a> provided by Arturo Bernal.
+        (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Skip empty elements when parsing entity tag lists. Pull request
+        <a href="https://github.com/apache/tomcat/pull/1150">#1150</a> provided by Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that the <code>Last-Modified</code> header, if present, does not
+        represent a date in the future. Pull request <a href="https://github.com/apache/tomcat/pull/1152">#1152</a> provided by
+        Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Add <code>connection</code>, <code>upgrade</code>, <code>host</code>,
+        <code>te</code> and <code>www-authenticate</code> to the list of headers
+        that Tomcat blocks from being sent as an HTTP trailer header.
+        (remm/markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Accept an unknown complete length in the <code>Content-Range</code>.
+        header. Pull request <a href="https://github.com/apache/tomcat/pull/1107">#1107</a> provided by Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Add HTTP/2 response header filtering similar to that provided for
+        HTTP/1.1. Pull request <a href="https://github.com/apache/tomcat/pull/1154">#1154</a> provided by Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=70311">70311</a>: Fix an infinite loop when the TLS engine returns
+        <code>BUFFER_OVERFLOW</code> without consuming any input and the
+        destination buffer cannot be expanded. The read now fails with an
+        <code>IOException</code>. Pull request <a href="https://github.com/apache/tomcat/pull/1157">#1157</a> provided by
+        Pranav N V. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When using HTTP/2 with asynchronous IO, close the connection if a
+        sendfile write fails or times out. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When using HTTP/2 with asynchronous IO, return the unused part of the
+        connection flow control window reserved for a sendfile response if the
+        stream is reset before the response is complete.  (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When an HTTP/1.x request is received with an invalid request line, the
+        client protocol version is unknown. Default to HTTP/1.1 for the error
+        response. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Refactor the strict SNI check for consistency. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When using HTTP/2, do not send a second reset for a stream that has
+        already been reset when the request finishes processing with the
+        request body not fully read. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When using HTTP/2, ensure that the resources associated with a request
+        that is in asynchronous mode are released if the connection thread
+        raises a stream error for that stream. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When using HTTP/2 with asynchronous IO, apply the configured read and
+        write timeouts while waiting for the client to send the HTTP/2
+        connection preface. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that the non-blocking write buffer is empty before sending an AJP
+        get body chunk message or flush message so that the messages cannot be
+        written part way through a response body message. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Fix the AJP connector so that it closes the connection, rather than
+        reading further messages, once a request has ended in error.
+        Previously, a body packet that had not been read could be processed as
+        the start of a new AJP request. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Fix the parsing of chunk header lines so that a CR that has been consumed
+        is always followed by an LF. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Fix a HTTP/2 request that is in asynchronous mode when it enters an error
+        state that still permits I/O, such as when
+        <code>swallowAbortedUploads</code> is <code>false</code> and a form POST
+        declares a body larger than <code>maxPostSize</code>. The request and
+        response were recycled, and returned to the pool for re-use, while the
+        application still owned them. The stream is now closed once asynchronous
+        processing ends. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Do not add a <code>Connection: close</code> header to an HTTP
+        <code>101</code> (switching protocols) response when keep-alive has been
+        disabled for the request. The header contradicted the
+        <code>Connection: upgrade</code> header required by the protocol being
+        switched to and could cause the client to reject the upgrade. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that the <code>HttpUpgradeHandler</code> instance is destroyed,
+        and that the processor that handled the HTTP request is not released
+        twice, if a failure occurs after the HTTP request has been processed but
+        before the upgrade processor has taken ownership of the handler. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that an exception thrown by
+        <code>HttpUpgradeHandler.destroy()</code> does not prevent the
+        connection and its processor from being cleaned up. Also ensure that
+        <code>destroy()</code> is only called if <code>init()</code> was called
+        for the handler. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Improve performance of String based URI normalization. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that, when a client resets an HTTP/2 stream, the error
+        notification for the request is only dispatched once, even if the reset
+        is processed more than once. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Remove an HTTP/2 stream that is waiting for an execution slot from the
+        queue of streams waiting to be processed when the stream is reset or
+        closed due to an error. A stream that has been reset but still has work
+        waiting to be processed continues to count towards the limit on the
+        number of concurrent streams until that work has been processed. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Return the HTTP/2 connection flow control window reserved for a stream
+        that is reset before the reserved data is written. Previously that
+        window was lost, and the connection could stall waiting for a window
+        update the client had no reason to send. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Only return an NIO2 channel to the cache of channels for re-use once
+        the connection that was using it is idle. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Avoid a <code>NullPointerException</code> when a non-container thread
+        is still using a request, for example after calling
+        <code>AsyncContext.complete()</code>, as the request is recycled.
+        (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that <code>AsyncListener.onComplete()</code> is called and that
+        the count of in-progress asynchronous requests is decremented when
+        buffered output cannot be flushed as asynchronous processing completes,
+        for example because the client has reset the HTTP/2 stream. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Avoid incrementing the count of in-progress asynchronous requests, which
+        was then never decremented, when an error is reported for a request
+        whose asynchronous processing has just completed. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Avoid an asynchronous request not being completed, and the count of
+        in-progress asynchronous requests not being decremented, when a second
+        error is reported by another thread while the container is handling an
+        error that occurred as the request started asynchronous processing.
+        (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Do not return the channel of an NIO2 connection to the pool for re-use
+        if the connection is closed while an asynchronous sendfile operation on
+        it has not finished. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Return the channel of an NIO2 connection to the pool for re-use when
+        the connection is closed after a read has failed, for example because
+        the connection was reset. Previously, the channel was not re-used. This
+        restores the re-use of channels for HTTP/1.1 connections that end in
+        this way. (markt)
+      </li>
+    </ul>
+  </div></div>
+  <div class="subsection"><h4 id="Tomcat_11.0.30_(markt)/Jasper">Jasper</h4><div class="text">
+    <ul class="changelog">
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Improve search of existing methods when defining functions using an
+        <code>ELProcressor</code>. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=70297">70297</a>: Avoid duplicate evaluation of a single vararg argument
+        when calling an EL function. Pull request <a href="https://github.com/apache/tomcat/pull/1130">#1130</a> by Mykola
+        Pavluchynskyi. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=70241">70241</a>: Cache the public methods used to resolve EL method
+        calls. Pull request <a href="https://github.com/apache/tomcat/pull/1155">#1155</a> provided by Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Remove the loop variable after the ForEach and ForTokens tag plugins.
+        Pull request <a href="https://github.com/apache/tomcat/pull/1158">#1158</a> provided by Arturo Bernal. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Align evaluation of expressions with section 1.6 of the expression
+        language specification when <code>expr-a</code> is a literal
+        <code>null</code>. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Ensure that the <code>EvaluationListener</code> is only notified when
+        <code>ValueExpression.getValue()</code>,
+        <code>ValueExpression.setValue()</code> or
+        <code>MethodExpression.invoke()</code> is called and that it is
+        notified once only for each evaluation. Previously, other methods such
+        as <code>ValueExpression.getType()</code> also triggered notifications,
+        expressions created with
+        <code>ExpressionFactory.createValueExpression(Object, Class)</code>
+        triggered additional notifications when used as a variable in another
+        expression and expressions evaluated in JSPs triggered duplicate
+        notifications. (markt)
+      </li>
+    </ul>
+  </div></div>
+  <div class="subsection"><h4 id="Tomcat_11.0.30_(markt)/Cluster">Cluster</h4><div class="text">
+    <ul class="changelog">
+      <li><img alt="Docs: " class="icon" src="./images/docs.gif">
+        Expand the Tribes transport documentation to describe the current NIO
+        sender and receiver pipeline, TCP and UDP selection, delivery options,
+        configuration and security considerations. Based on pull request
+        <a href="https://github.com/apache/tomcat/pull/1134">#1134</a> by sainadh777. (markt)
+      </li>
+      <li><img alt="Docs: " class="icon" src="./images/docs.gif">
+        Correct the documentation of the <code>secure</code> and
+        <code>multicast</code> message send options for clusters. Both are
+        implemented. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Improve reporting of faulty members when sending of cluster messages
+        fails. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Increase visibility of TLS errors when receiving cluster messages.
+        (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When a Tribes channel is configured as secure, do not accept channel
+        messages received as clear text multicast datagrams on the membership
+        port. A secure channel cannot send such messages. (markt)
+      </li>
+    </ul>
+  </div></div>
+  <div class="subsection"><h4 id="Tomcat_11.0.30_(markt)/WebSocket">WebSocket</h4><div class="text">
+    <ul class="changelog">
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Avoid using stack proportional to the message size when a large
+        WebSocket message is written in blocking mode with batching enabled.
+        (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Fix the handling of compressed WebSocket messages for which there is no
+        message handler when the <code>permessage-deflate</code> extension is
+        used with context takeover. Such messages are now decompressed and
+        discarded so that later messages are decompressed using the correct
+        window. (markt)
+      </li>
+    </ul>
+  </div></div>
+  <div class="subsection"><h4 id="Tomcat_11.0.30_(markt)/Web_applications">Web applications</h4><div class="text">
+    <ul class="changelog">
+      <li><img alt="Add: " class="icon" src="./images/add.gif">
+        Document the ordering requirements for the
+        <strong>SemaphoreValve</strong> and the <strong>PersistentValve</strong>
+        when used with the <strong>RewriteValve</strong>. (markt)
+      </li>
+    </ul>
+  </div></div>
+  <div class="subsection"><h4 id="Tomcat_11.0.30_(markt)/Tribes">Tribes</h4><div class="text">
+    <ul class="changelog">
+      <li><img alt="Docs: " class="icon" src="./images/docs.gif">
+        Add documentation for multicast, static and cloud membership in Apache
+        Tribes, including failure detection, security and troubleshooting
+        guidance. Based on pull request <a href="https://github.com/apache/tomcat/pull/153">#153</a> by sainadh777. (markt)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        When using TLS-PSK with TLS 1.3 ensure that a node does not accept a
+        connection from a peer that presents a certificate rather than the PSK.
+        (markt)
+      </li>
+    </ul>
+  </div></div>
+  <div class="subsection"><h4 id="Tomcat_11.0.30_(markt)/jdbc-pool">jdbc-pool</h4><div class="text">
+    <ul class="changelog">
+      <li><img alt="Add: " class="icon" src="./images/add.gif">
+        Revert pull request <a href="https://github.com/apache/tomcat/pull/677">#677</a> which added request hints from JDBC
+        4.3, causing statement cache issues on many databases. (remm)
+      </li>
+      <li><img alt="Add: " class="icon" src="./images/add.gif">
+        Allow a connection to be initialized with more than one SQL statement
+        through the new <code>initSQLs</code> collection property. The statements
+        execute in order on every newly established connection, share one
+        transaction when auto commit is off, and are rolled back together if any
+        statement fails. The existing single <code>initSQL</code> attribute
+        remains available. (remm)
+      </li>
+      <li><img alt="Add: " class="icon" src="./images/add.gif">
+        Add a <code>rollbackOnAbandon</code> attribute that rolls back the
+        transaction of an abandoned connection before closing it, so a driver
+        that commits on close cannot commit work the application left
+        uncommitted. (remm)
+      </li>
+      <li><img alt="Update: " class="icon" src="./images/update.gif">
+        Introduce an immutable configuration snapshot and a single validated
+        apply path for live pool reconfiguration. Connection establishment and
+        credential handling read the snapshot atomically, while the data source
+        and JMX surfaces continue to expose the live configuration with
+        start-time properties fixed when the pool is created. (remm)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        <code>PooledConnection</code>/<code>XAConnection</code>: Answer
+        <code>getConnection()</code> with the pooled logical handle instead of
+        the raw driver session, so closing it returns the connection to the pool,
+        statements created through it use the pool's interceptors, and the
+        physical session is not discarded. (remm)
+      </li>
+    </ul>
+  </div></div>
+  <div class="subsection"><h4 id="Tomcat_11.0.30_(markt)/Other">Other</h4><div class="text">
+    <ul class="changelog">
+      <li><img alt="Update: " class="icon" src="./images/update.gif">
+        Update the OWB module to Apache OpenWebBeans 4.1.1. (remm)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Configure appropriate line endings for <code>*.bat</code> and
+        <code>*.sh</code> files in <code>build/output</code> when building
+        Tomcat locally. Refactoring line-ending management in build.xml to
+        reduce repeated line-ending changes. (markt)
+      </li>
+      <li><img alt="Update: " class="icon" src="./images/update.gif">
+        Update UnboundID to 7.0.6. (markt)
+      </li>
+      <li><img alt="Update: " class="icon" src="./images/update.gif">
+        Update SpotBugs to 4.10.5. (markt)
+      </li>
+      <li><img alt="Update: " class="icon" src="./images/update.gif">
+        Update bnd to 7.5.0. (markt)
+      </li>
+      <li><img alt="Update: " class="icon" src="./images/update.gif">
+        Update Bouncy Castle to 1.87. (markt)
+      </li>
+      <li><img alt="Update: " class="icon" src="./images/update.gif">
+        Update package renamed fork of Commons BCEL to 6.14.1. (markt)
+      </li>
+      <li><img alt="Add: " class="icon" src="./images/add.gif">
+        Improvements to French translations. (remm)
+      </li>
+      <li><img alt="Add: " class="icon" src="./images/add.gif">
+        Improvements to Japanese translations provided by tak7iji. (markt)
+      </li>
+    </ul>
+  </div></div>
+</div><h3 id="Tomcat_11.0.29_(markt)"><span style="float: right;">2026-11-13</span> Tomcat 11.0.29 (markt)</h3><div class="text">
   <div class="subsection"><h4 id="Tomcat_11.0.29_(markt)/Coyote">Coyote</h4><div class="text">
     <ul class="changelog">
       <li><img alt="Fix: " class="icon" src="./images/fix.gif">
@@ -2608,6 +3162,13 @@
       <li><img alt="Update: " class="icon" src="./images/update.gif">
         Update the minimum version for Tomcat Native 1.x to 1.3.8. (markt)
       </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Update <code>StoreRegistry</code> to dynamically load optional clustering
+        classes rather than statically referencing them. This matches the pattern
+        used in <code>Catalina.addClusterRuleSet()</code> and prevents
+        <code>NoClassDefFoundError</code> when <code>StoreConfigLifecycleListener</code>
+        is configured but clustering classes are not available. (csutherl)
+      </li>
     </ul>
   </div></div>
   <div class="subsection"><h4 id="Tomcat_11.0.23_(markt)/Jasper">Jasper</h4><div class="text">
@@ -2820,6 +3381,24 @@
       <li><img alt="Fix: " class="icon" src="./images/fix.gif">
         Switch AJP secret comparison to a constant time algorithm. (markt)
       </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Align OpenSSL FFM behaviour with Tomcat Native for various OCSP edge
+        cases. (markt)
+      </li>
+    </ul>
+  </div></div>
+  <div class="subsection"><h4 id="Tomcat_11.0.22_(markt)/Jasper">Jasper</h4><div class="text">
+    <ul class="changelog">
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=69995">69995</a>: Make dependent ordering predictable. Patch submitted
+        by Jan Luehe. (remm)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=70001">70001</a>: Ensure JSP compilation is reproducible when
+        dependencies exist for tag files and tag libraries located on the class
+        path but outside of the web application. <a href="https://github.com/apache/tomcat/pull/992">#992</a> submitted by Jan
+        Luehe. (markt)
+      </li>
     </ul>
   </div></div>
   <div class="subsection"><h4 id="Tomcat_11.0.22_(markt)/WebSocket">WebSocket</h4><div class="text">
@@ -2886,24 +3465,10 @@
         non-trailer fields. Control characters (excluding TAB), and characters
         with code points above 255 will be replaced with a space. (markt)
       </li>
-      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
-        Align OpenSSL FFM behaviour with Tomcat Native for various OCSP edge
-        cases. (markt)
-      </li>
     </ul>
   </div></div>
   <div class="subsection"><h4 id="Tomcat_11.0.21_(markt)/Jasper">Jasper</h4><div class="text">
     <ul class="changelog">
-      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
-        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=69995">69995</a>: Make dependent ordering predictable. Patch submitted
-        by Jan Luehe. (remm)
-      </li>
-      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
-        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=70001">70001</a>: Ensure JSP compilation is reproducible when
-        dependencies exist for tag files and tag libraries located on the class
-        path but outside of the web application. <a href="https://github.com/apache/tomcat/pull/992">#992</a> submitted by Jan
-        Luehe. (markt)
-      </li>
     </ul>
   </div></div>
   <div class="subsection"><h4 id="Tomcat_11.0.21_(markt)/Cluster">Cluster</h4><div class="text">
@@ -2986,13 +3551,6 @@
         when closing am HTTP/2 connection. Pull request <a href="https://github.com/apache/tomcat/pull/917">#917</a> provided by
         Kai Burjack. (markt)
       </li>
-      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
-        Update <code>StoreRegistry</code> to dynamically load optional clustering
-        classes rather than statically referencing them. This matches the pattern
-        used in <code>Catalina.addClusterRuleSet()</code> and prevents
-        <code>NoClassDefFoundError</code> when <code>StoreConfigLifecycleListener</code>
-        is configured but clustering classes are not available. (csutherl)
-      </li>
       <li><img alt="Update: " class="icon" src="./images/update.gif">
         Update the minimum recommended version of Tomcat Native so that users of
         1.3.x are recommended to update to 2.0.x. (markt)
@@ -3061,6 +3619,10 @@
       <li><img alt="Fix: " class="icon" src="./images/fix.gif">
         Report handshake issues as <code>SSLException</code> in the FFM
         code, rather than <code>IllegalStateException</code>. (remm)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=69938">69938</a>: Avoid changing the closed state of TLS channel when
+        resetting it after close. (remm)
       </li>
     </ul>
   </div></div>
@@ -3147,10 +3709,6 @@
         <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=69936">69936</a>: Fix bug in previous fix for Tomcat Native crashes on
         shutdown that triggered a significant memory leak. Patch provided by
         Wes. (markt)
-      </li>
-      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
-        <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=69938">69938</a>: Avoid changing the closed state of TLS channel when
-        resetting it after close. (remm)
       </li>
     </ul>
   </div></div>
@@ -3347,6 +3905,12 @@
       <li><img alt="Update: " class="icon" src="./images/update.gif">
         Update bnd to 7.2.0. (markt)
       </li>
+      <li><img alt="Add: " class="icon" src="./images/add.gif">
+        Add test profile system for selective test execution. Profiles can be
+        specified via <code>-Dtest.profile=&lt;name&gt;</code> to run specific
+        test subsets without using patterns directly. Profile patterns are
+        defined in <code>test-profiles.properties</code>. (csutherl)
+      </li>
     </ul>
   </div></div>
 </div><h3 id="Tomcat_11.0.15_(markt)"><span style="float: right;">2025-12-08</span> Tomcat 11.0.15 (markt)</h3><div class="text">
@@ -3447,12 +4011,6 @@
   </div></div>
   <div class="subsection"><h4 id="Tomcat_11.0.15_(markt)/Other">Other</h4><div class="text">
     <ul class="changelog">
-      <li><img alt="Add: " class="icon" src="./images/add.gif">
-        Add test profile system for selective test execution. Profiles can be
-        specified via <code>-Dtest.profile=&lt;name&gt;</code> to run specific
-        test subsets without using patterns directly. Profile patterns are
-        defined in <code>test-profiles.properties</code>. (csutherl)
-      </li>
       <li><img alt="Update: " class="icon" src="./images/update.gif">
         Update file extension to media type mappings to align with the current
         list used by the Apache Web Server (httpd). (markt)
@@ -3519,6 +4077,9 @@
       <li><img alt="Fix: " class="icon" src="./images/fix.gif">
         Fix AJP message length check. Pull request <a href="https://github.com/apache/tomcat/pull/916">#916</a> by Joshua
         Rogers. (remm)
+      </li>
+      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
+        Various OCSP processing issues in the OpenSSL FFM code. (dsoumis)
       </li>
     </ul>
   </div></div>
@@ -3611,9 +4172,6 @@
         <a href="https://bz.apache.org/bugzilla/show_bug.cgi?id=69848">69848</a>: Fix copy/paste errors in 11.0.12 that meant DELETE
         requests received via the AJP connector were processed as OPTIONS
         requests and PROPFIND requests were processed as TRACE. (markt)
-      </li>
-      <li><img alt="Fix: " class="icon" src="./images/fix.gif">
-        Various OCSP processing issues in the OpenSSL FFM code. (dsoumis)
       </li>
     </ul>
   </div></div>
