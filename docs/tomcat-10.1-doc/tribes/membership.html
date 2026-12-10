@@ -1,8 +1,226 @@
 <!DOCTYPE html SYSTEM "about:legacy-compat">
-<html lang="en"><head><META http-equiv="Content-Type" content="text/html; charset=UTF-8"><link href="../images/docs-stylesheet.css" rel="stylesheet" type="text/css"><title>Apache Tribes - The Tomcat Cluster Communication Module (10.1.62) - Apache Tribes - Membership</title></head><body><div id="wrapper"><header><div id="header"><div><div><div class="logo noPrint"><a href="https://tomcat.apache.org/"><img alt="Tomcat Home" src="../images/tomcat.png"></a></div><div style="height: 1px;"></div><div class="asfLogo noPrint"><a href="https://www.apache.org/" target="_blank"><img src="../images/asf-logo.svg" alt="The Apache Software Foundation" style="width: 266px; height: 83px;"></a></div><h1>Apache Tribes - The Tomcat Cluster Communication Module</h1><div class="versionInfo">
-            Version 10.1.62,
-            <time datetime="2026-11-10">Nov 10 2026</time></div><div style="height: 1px;"></div><div style="clear: left;"></div></div></div></div></header><div id="middle"><div><div id="mainLeft" class="noprint"><div><nav><div><h2>Links</h2><ul><li><a href="../index.html">Docs Home</a></li><li><a href="introduction.html">Tribes Docs Home</a></li><li><a href="https://cwiki.apache.org/confluence/display/TOMCAT/FAQ">FAQ</a></li><li><a href="#comments_section">User Comments</a></li></ul></div><div><h2>User Guide</h2><ul><li><a href="introduction.html">1) Introduction</a></li><li><a href="setup.html">2) Setup</a></li><li><a href="faq.html">3) FAQ</a></li></ul></div><div><h2>Reference</h2><ul><li><a href="../api/org/apache/catalina/tribes/package-summary.html">JavaDoc</a></li></ul></div><div><h2>Apache Tribes Development</h2><ul><li><a href="membership.html">Membership</a></li><li><a href="transport.html">Transport</a></li><li><a href="interceptors.html">Interceptors</a></li><li><a href="status.html">Status</a></li><li><a href="developers.html">Developers</a></li></ul></div></nav></div></div><div id="mainRight"><div id="content"><h2>Apache Tribes - Membership</h2><h3 id="Membership">Membership</h3><div class="text">
-    <p>TODO</p>
+<html lang="en"><head><META http-equiv="Content-Type" content="text/html; charset=UTF-8"><link href="../images/docs-stylesheet.css" rel="stylesheet" type="text/css"><title>Apache Tribes - The Tomcat Cluster Communication Module (10.1.63) - Apache Tribes - Membership</title></head><body><div id="wrapper"><header><div id="header"><div><div><div class="logo noPrint"><a href="https://tomcat.apache.org/"><img alt="Tomcat Home" src="../images/tomcat.png"></a></div><div style="height: 1px;"></div><div class="asfLogo noPrint"><a href="https://www.apache.org/" target="_blank"><img src="../images/asf-logo.svg" alt="The Apache Software Foundation" style="width: 266px; height: 83px;"></a></div><h1>Apache Tribes - The Tomcat Cluster Communication Module</h1><div class="versionInfo">
+            Version 10.1.63,
+            <time datetime="2026-12-04">Dec 4 2026</time></div><div style="height: 1px;"></div><div style="clear: left;"></div></div></div></div></header><div id="middle"><div><div id="mainLeft" class="noprint"><div><nav><div><h2>Links</h2><ul><li><a href="../index.html">Docs Home</a></li><li><a href="introduction.html">Tribes Docs Home</a></li><li><a href="https://cwiki.apache.org/confluence/display/TOMCAT/FAQ">FAQ</a></li><li><a href="#comments_section">User Comments</a></li></ul></div><div><h2>User Guide</h2><ul><li><a href="introduction.html">1) Introduction</a></li><li><a href="setup.html">2) Setup</a></li><li><a href="faq.html">3) FAQ</a></li></ul></div><div><h2>Reference</h2><ul><li><a href="../api/org/apache/catalina/tribes/package-summary.html">JavaDoc</a></li></ul></div><div><h2>Apache Tribes Development</h2><ul><li><a href="membership.html">Membership</a></li><li><a href="transport.html">Transport</a></li><li><a href="interceptors.html">Interceptors</a></li><li><a href="status.html">Status</a></li><li><a href="developers.html">Developers</a></li></ul></div></nav></div></div><div id="mainRight"><div id="content"><h2>Apache Tribes - Membership</h2><h3 id="Table_of_Contents">Table of Contents</h3><div class="text">
+  <ul><li><a href="#Membership">Membership</a></li><li><a href="#Choosing_a_membership_service">Choosing a membership service</a></li><li><a href="#Multicast_membership">Multicast membership</a></li><li><a href="#Static_membership">Static membership</a></li><li><a href="#Combining_dynamic_and_static_membership">Combining dynamic and static membership</a></li><li><a href="#Cloud_membership">Cloud membership</a></li><li><a href="#Member_events_and_failure_detection">Member events and failure detection</a></li><li><a href="#Security">Security</a></li><li><a href="#Operations_and_troubleshooting">Operations and troubleshooting</a></li></ul>
+</div><h3 id="Membership">Membership</h3><div class="text">
+  <p>The membership service maintains the set of remote nodes known to a
+     Tribes channel. It advertises the local receiver's address and ports,
+     discovers or monitors remote members, and reports additions and removals
+     to the channel's <code>MembershipListener</code>s. Applications use this
+     view through methods such as <code>Channel.getMembers()</code> and then
+     choose the members to which a message is sent.</p>
+
+  <p>Membership does not carry application messages. It supplies the
+     destination information used by the
+     <a href="transport.html">message transport</a>. A member record includes
+     the host, TCP port, secure port, UDP port, unique identifier, domain,
+     payload, and the time for which the member has been alive.</p>
+</div><h3 id="Choosing_a_membership_service">Choosing a membership service</h3><div class="text">
+  <p>Tribes provides three membership services. Select the service that fits
+     the environment in which all of the nodes run.</p>
+
+  <table class="defaultTable">
+    <tr>
+      <th>Service</th>
+      <th>Discovery source</th>
+      <th>Typical use</th>
+    </tr>
+    <tr>
+      <td><code>McastService</code></td>
+      <td>UDP multicast heartbeats</td>
+      <td>Networks where multicast is available and permitted</td>
+    </tr>
+    <tr>
+      <td><code>StaticMembershipService</code></td>
+      <td>Members listed in the configuration</td>
+      <td>Fixed topologies or networks without multicast</td>
+    </tr>
+    <tr>
+      <td><code>CloudMembershipService</code></td>
+      <td>Kubernetes API or DNS</td>
+      <td>Orchestrated environments with changing node addresses</td>
+    </tr>
+  </table>
+
+  <p>The service is configured as the <code>Membership</code> component of a
+     <code>Channel</code>. The local member's message endpoints are taken from
+     the channel receiver, so the receiver must advertise an address that the
+     other nodes can reach. Complete property descriptions are in the
+     <a href="../config/cluster-membership.html">membership configuration
+     reference</a>.</p>
+</div><h3 id="Multicast_membership">Multicast membership</h3><div class="text">
+  <p><code>McastService</code> periodically sends a heartbeat to a multicast
+     address and port. Nodes using the same multicast group discover each
+     other without an explicit list. A node is removed when no heartbeat is
+     received for <code>dropTime</code> milliseconds. The default
+     <code>frequency</code> is 500 ms and the default <code>dropTime</code> is
+     3000 ms.</p>
+
+  <div class="codeBox"><pre><code>&lt;Membership className="org.apache.catalina.tribes.membership.McastService"
+            address="228.0.0.4"
+            port="45564"
+            frequency="500"
+            dropTime="3000"/&gt;</code></pre></div>
+
+  <p>The multicast address and port identify the group. Use different values
+     to keep unrelated clusters apart. On a host with multiple network
+     interfaces, set <code>bind</code> to the interface used for membership
+     traffic. The <code>ttl</code> controls how far multicast packets may
+     travel; network switches and routers must also be configured to pass the
+     traffic.</p>
+
+  <p>A busy JVM or network can delay heartbeats long enough to cause a false
+     removal. Increase <code>dropTime</code> when necessary, while remembering
+     that it also increases the time needed to detect a real failure. The
+     <a href="../config/cluster-interceptor.html#org.apache.catalina.tribes.group.interceptors.TcpFailureDetector_Attributes">
+     <code>TcpFailureDetector</code></a> may be added to confirm a suspected
+     failure with a TCP connection before the event is passed up the channel.</p>
+</div><h3 id="Static_membership">Static membership</h3><div class="text">
+  <p><code>StaticMembershipService</code> avoids multicast. Each node is given
+     the same list of members and the service exchanges point-to-point ping
+     messages to announce membership and track liveness. This is useful when
+     the topology changes infrequently or multicast cannot cross the network
+     boundary between nodes.</p>
+
+  <div class="codeBox"><pre><code>&lt;Membership className="org.apache.catalina.tribes.membership.StaticMembershipService"&gt;
+  &lt;Member className="org.apache.catalina.tribes.membership.StaticMember"
+          host="tomcat-a.example.net"
+          port="4000"
+          uniqueId="{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}"/&gt;
+  &lt;Member className="org.apache.catalina.tribes.membership.StaticMember"
+          host="tomcat-b.example.net"
+          port="4000"
+          uniqueId="{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0}"/&gt;
+&lt;/Membership&gt;</code></pre></div>
+
+  <p>The member host and ports must match the addresses advertised by the
+     corresponding receivers. Every <code>uniqueId</code> must contain 16
+     bytes and must be unique and stable across restarts. The local member is
+     normally identified from the receiver settings; a
+     <code>LocalMember</code> may be configured explicitly when required.</p>
+
+  <p>The default <code>expirationTime</code> is 5000 ms. Pings may be sent by
+     the channel heartbeat or by a dedicated membership thread when
+     <code>useThread</code> is enabled. Static membership requires the
+     <code>Cluster</code> element's <code>channelStartOptions</code> to retain
+     its default value of <code>15</code>, so both membership receive and send
+     processing are started.</p>
+</div><h3 id="Combining_dynamic_and_static_membership">Combining dynamic and static membership</h3><div class="text">
+  <p><code>StaticMembershipInterceptor</code> provides a second way to add
+     static members. Unlike <code>StaticMembershipService</code>, it does not
+     replace the configured membership service. It adds its configured members
+     to the members discovered by <code>McastService</code>,
+     <code>CloudMembershipService</code>, or another membership service. This
+     is useful when most nodes can be discovered dynamically but some nodes
+     must be configured explicitly.</p>
+
+  <div class="codeBox"><pre><code>&lt;Membership className="org.apache.catalina.tribes.membership.McastService"
+            address="228.0.0.4"
+            port="45564"
+            frequency="500"
+            dropTime="3000"/&gt;
+
+&lt;Interceptor className="org.apache.catalina.tribes.group.interceptors.TcpPingInterceptor"/&gt;
+&lt;Interceptor className="org.apache.catalina.tribes.group.interceptors.TcpFailureDetector"/&gt;
+&lt;Interceptor className="org.apache.catalina.tribes.group.interceptors.StaticMembershipInterceptor"&gt;
+  &lt;Member className="org.apache.catalina.tribes.membership.StaticMember"
+          host="tomcat-remote.example.net"
+          port="4000"
+          uniqueId="{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15}"/&gt;
+&lt;/Interceptor&gt;</code></pre></div>
+
+  <p>Place the <code>StaticMembershipInterceptor</code> after the
+     <code>TcpFailureDetector</code> in the channel configuration so the
+     detector verifies the configured nodes and reports their availability in
+     the same way as dynamically discovered nodes. Place
+     <code>TcpPingInterceptor</code> before <code>TcpFailureDetector</code> to
+     trigger periodic liveness checks, including when no application messages
+     are being sent. If dynamic discovery later reports the same host and
+     enabled ports, the dynamically discovered
+     member replaces the configured entry to prevent messages being sent to
+     the node twice. The static entry is restored if that dynamic member
+     disappears. See the
+     <a href="../config/cluster-interceptor.html#Static_Membership">cluster
+     interceptor configuration reference</a> for the complete member
+     attributes and local-member configuration.</p>
+</div><h3 id="Cloud_membership">Cloud membership</h3><div class="text">
+  <p><code>CloudMembershipService</code> discovers nodes through a pluggable
+     cloud provider. Its default provider queries the Kubernetes API and can
+     restrict the returned pods with a label selector. The alternative
+     <code>dns</code> provider resolves a DNS service name. The channel
+     heartbeat refreshes the view, and members that are no longer returned are
+     removed after <code>expirationTime</code>.</p>
+
+  <div class="codeBox"><pre><code>&lt;Membership
+    className="org.apache.catalina.tribes.membership.cloud.CloudMembershipService"
+    membershipProviderClassName="kubernetes"/&gt;</code></pre></div>
+
+  <p>The Kubernetes provider reads its API endpoint, namespace, credentials,
+     and optional label selector from the pod environment. The DNS provider
+     uses the service named by <code>DNS_MEMBERSHIP_SERVICE_NAME</code> and is
+     selected with <code>membershipProviderClassName="dns"</code>. See the
+     <a href="https://tomcat.apache.org/tomcat-10.1-doc/api/org/apache/catalina/tribes/membership/cloud/CloudMembershipService.html">
+     cloud membership JavaDoc</a> for the provider-specific environment
+     variables and examples.</p>
+
+  <p>DNS is used to seed the membership view. To tolerate stale DNS caches,
+     the DNS provider also accepts a message from a previously unknown node
+     and adds that sender to the view. Use TLS for the cluster transport when
+     participation must be limited to nodes that possess the configured
+     credentials.</p>
+</div><h3 id="Member_events_and_failure_detection">Member events and failure detection</h3><div class="text">
+  <p>A membership provider reports a member only after it has enough
+     information to address that node's receiver. A newly discovered member
+     produces a <code>memberAdded()</code> event. An expired or explicitly
+     stopped member produces a <code>memberDisappeared()</code> event. These
+     events update the channel view and are then forwarded to registered
+     membership listeners.</p>
+
+  <p>Discovery and message delivery are separate observations. A member may
+     disappear from the membership view before a send notices a broken
+     connection, or a send may fail before the membership timeout expires.
+     Callers must therefore handle both membership events and
+     <code>ChannelException</code>s from sends.</p>
+
+  <p>The <code>domain</code> value is included in member records and can be
+     used by components such as <code>DomainFilterInterceptor</code> to filter
+     events and messages. It does not create a security boundary; use separate
+     discovery groups and protected transport where isolation is required.</p>
+</div><h3 id="Security">Security</h3><div class="text">
+  <p>Multicast membership traffic is not authenticated or encrypted and always
+     requires a trusted network. Static configuration removes multicast
+     discovery but does not, by itself, protect the point-to-point cluster
+     traffic. Cloud discovery is also a source of addresses rather than an
+     authorization mechanism.</p>
+
+  <p>Restrict membership and receiver traffic at the network layer. If a
+     trusted network is not available, configure the channel to use TLS with a
+     pre-shared key and configure the secure port for the receiver and every
+     statically configured member. TLS protects the point-to-point cluster
+     traffic, not multicast discovery. See the
+     <a href="../cluster-howto.html#Security">cluster security
+     configuration</a> and the
+     <a href="https://tomcat.apache.org/security-model.html">Tomcat security
+     model</a> before exposing any Tribes endpoint outside a trusted
+     network.</p>
+</div><h3 id="Operations_and_troubleshooting">Operations and troubleshooting</h3><div class="text">
+  <ul>
+    <li>Verify that every receiver advertises an address and port reachable by
+        all other members. NAT and container addresses frequently require
+        explicit receiver configuration.</li>
+    <li>For multicast, verify routing, interface binding, group address, port,
+        and TTL from every node. A node that can send but not receive
+        multicast will have an inconsistent membership view.</li>
+    <li>For static membership, keep the member list, ports, and identifiers
+        consistent on every node.</li>
+    <li>For cloud membership, verify that the API or DNS response contains the
+        intended running nodes and that the configured refresh and expiration
+        times match the environment.</li>
+    <li>Inspect the <code>component=Membership</code> MBean to compare the
+        member view on each node. The <a href="status.html">Tribes status
+        guide</a> describes the available JMX information.</li>
+  </ul>
 </div></div></div></div></div><footer><div id="footer">
     Copyright &copy; 1999-2026, The Apache Software Foundation
     <br>
