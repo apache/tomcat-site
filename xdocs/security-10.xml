@@ -56,7 +56,224 @@
     <toc/>
   </section>
 
-  <section name="Fixed in Apache Tomcat 10.1.63" rtext="not yet released">
+  <section name="Fixed in Apache Tomcat 10.1.63" rtext="2026-12-09">
+
+    <p><strong>Important: TLS-mode cluster accepts unauthenticated channel
+       messages over UDP</strong>
+       <cve>CVE-2026-140028</cve></p>
+
+    <p>Improper enforcement of message integrity during transmission in a
+       communication channel vulnerability allowed unencrypted cluster messages
+       to be processed when TLS encryption and multicast membership was
+       configured.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="7dd1e5913539ef1abd7c2bb0589bb61d79f9939e"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 18 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.62</p>
+
+    <p><strong>Low: Trailing slash on WebDAV PUT/DELETE/PROPPATCH bypasses
+       exact-path and extension constraints</strong>
+       <cve>CVE-2026-138046</cve></p>
+
+    <p>Authentication bypass using an alternate path or channel vulnerability
+       processing requests with a trailing slash on WebDAV PUT/DELETE/PROPPATCH
+       bypasses exact-path and extension constraints.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="f4337148e715342a57ee57c231c971f8904ca944"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 18 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.32 to 10.1.62</p>
+
+    <p><strong>Important: HTTP/2 streams reset while queued for execution are
+       never dequeued</strong>
+       <cve>CVE-2026-137918</cve></p>
+
+    <p>Missing release of memory after effective lifetime vulnerability in
+       HTTP/2 processing.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="900c95a8bb2b4d444e1e78e6d296d4c5d63fec9a"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 18 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.0-M1 to 10.1.62</p>
+
+    <p><strong>Moderate: Context path normalization cubic CPU
+       consumption</strong>
+       <cve>CVE-2026-137599</cve></p>
+
+    <p>Inefficient Algorithmic Complexity vulnerability when normalizing the
+       context path after a call to AsyncContext.dispatch() could trigger a
+       DoS.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="f3471e97d4b2d98190d4759044ae21c40e1504ff"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 16 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.0-M1 to 10.1.62</p>
+
+    <p><strong>Important: AsyncContext.dispatch() connection leak</strong>
+       <cve>CVE-2026-137115</cve></p>
+
+    <p>Missing release of memory after effective lifetime vulnerability caused
+       by incorrect processing of the request URL during an asynchronous
+       dispatch.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="73fe0a43b8cad0913c2f8f73c4280e9af2dacc08"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 16 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.0-M1 to 10.1.62</p>
+
+    <p><strong>Important: HTTP/2 stream close during async processing can lead
+       to request/response mix-up</strong>
+       <cve>CVE-2026-136989</cve></p>
+
+    <p>Incorrect object recycling and re-use vulnerability when an HTTP/2 stream
+       is closed during async processing can lead to request/response
+       mix-up.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="a4b385b3e4f81b71d85e2f65f5a0a21e81348879"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 16 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.27 to 10.1.62</p>
+
+    <p><strong>Low: WebSocket permessage-deflate LZ77 window de-sync</strong>
+       <cve>CVE-2026-136824</cve></p>
+
+    <p>Incomplete Internal State Distinction vulnerability when processing
+       WebSocket messages using permessage-deflate and a message is received for
+       which the application has not configured a handler.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="a2b631b448777f9285bfb20d419cfb43775c3342"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 16 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.0-M1 to 10.1.62</p>
+
+    <p><strong>Low: HTTP request smuggling due to processing of bare LF</strong>
+       <cve>CVE-2026-136767</cve></p>
+
+    <p>Inconsistent interpretation of HTTP requests vulnerability due to
+       processing a bare LF.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="44b9a18c492da656f720af52a579f329508fba83"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 16 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.24 to 10.1.62</p>
+
+    <p><strong>Low: WebDAV special paths not fully protected for COPY or
+       MOVE</strong>
+       <cve>CVE-2026-136450</cve></p>
+
+    <p>Insertion of sensitive information into Externally-Accessible file or
+       directory vulnerability due to missing checks in WebDAV COPY and
+       MOVE.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="c3dcd131ee3154a07d6acab661f8dff2042afbfd"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 13 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.0-M1 to 10.1.62</p>
+
+    <p><strong>Low: Remote*Valve invalidAuthenticationWhenDeny no longer
+       triggers authentication</strong>
+       <cve>CVE-2026-135902</cve></p>
+
+    <p>Incorrect implementation of authentication algorithm vulnerability
+       allowed authentication bypass when invalidAuthenticationWhenDeny was
+       configured on a request filter valve.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="1e2d8f6d48cb4b195d35a891b1ff195321faf8b4"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 16 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.0-M5 to 10.1.62</p>
+
+    <p><strong>Important: AJP request smuggling</strong>
+       <cve>CVE-2026-135329</cve></p>
+
+    <p>Inconsistent interpretation of HTTP requests vulnerability in the AJP
+       connector.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="fc79d0eddde1269c6a6e8fc71fdd885c851f9d61"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 15 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.0-M1 to 10.1.62</p>
+
+    <p><strong>Important: AJP response mix-up</strong>
+       <cve>CVE-2026-135281</cve></p>
+
+    <p>Buffer under-read vulnerability meant that a large non-blocking write
+       could result in the response body being split between the current request
+       and the next request received on that connection leading most likely to
+       failure of the second request and possibly leakage of data from the first
+       response to the second.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="b7593a4ea2ea6b5fb32386ed80ffc295b25395cb"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 15 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.0-M1 to 10.1.62</p>
+
+    <p><strong>Important: No timeout while waiting for h2c connection preface
+       leads to DoS</strong>
+       <cve>CVE-2026-135103</cve></p>
+
+    <p>Uncontrolled Resource Consumption vulnerability during parsing of h2c
+       connection preface can lead to a DoS.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="1969a244fc9991a5a82536cf76d4258773cac045"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 11 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.0-M1 to 10.1.62</p>
+
+    <p><strong>Important: HTTP/2 stream error during asynchronous processing
+       leaks the StreamProcessor leading to DoS</strong>
+       <cve>CVE-2026-133868</cve></p>
+
+    <p>Missing release of memory after effective lifetime vulnerability leads to
+       potential denial of service.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="1d680ff24d4710842eee6ea8dd45e1f74fd63e2f"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 11 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.30 to 10.1.62</p>
 
     <p><strong>Critical: Cluster TLS-PSK configured to use TLS 1.3 does not
        validate peer</strong>
@@ -76,6 +293,55 @@
        The issue was made public on 19 November 2026.</p>
 
     <p>Affects: 10.1.62</p>
+
+    <p><strong>Important: HTTP/2 sendfile write timeout leaves the connection
+       open</strong>
+       <cve>CVE-2026-132614</cve></p>
+
+    <p>Missing release of resource after effective lifetime vulnerability
+       enabled DoS via connection exhaustion when HTTP/2 sendfile was used.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="ddbe5dc1a875221f11d5f8cadb8660e1ae8c960c"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 11 November 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.0-M1 to 10.1.62</p>
+
+    <p><strong>Low: LockOutRealm bypass via leading and/or trailing
+       space</strong>
+       <cve>CVE-2026-118580</cve></p>
+
+    <p>Improper neutralization of whitespace vulnerability in allowed the
+       LockoutRealm to be bypassed.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="183cacc2b241ac5a7942806fbc712f45781ad85a"/> and,
+       <hashlink hash="ecaf5bc81e55591971d43820f60a892e100086d0"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 21 October 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.0-M1 to 10.1.62</p>
+
+    <p><strong>Moderate: Absolute domain name bypass of strict SNI
+       validation</strong>
+       <cve>CVE-2026-94232</cve></p>
+
+    <p>Improper input validation vulnerability due to incomplete fix for
+       CVE-2026-65637.</p>
+
+    <p>This was fixed with commits
+       <hashlink hash="932cbfd1def842090fccc44f727ec6631358029f"/>,
+       <hashlink hash="9267c90687048c4b9839005aa55947fd0946ce55"/>,
+       <hashlink hash="d573a6ef140e3257ba2627c24c2745b3f8c9740e"/> and
+       <hashlink hash="89f5f709e9ea16a6f65eb699eb78c8fd4420f347"/>.</p>
+
+    <p>This issue was reported to the Tomcat security team on 10 September 2026.
+       The issue was made public on 15 December 2026.</p>
+
+    <p>Affects: 10.1.58 to 10.1.62</p>
 
   </section>
 
